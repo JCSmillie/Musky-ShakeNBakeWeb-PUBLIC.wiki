@@ -81,6 +81,90 @@ Always keep experimental or dev-only modules `.DISABLED` until tested.
 
 ---
 
-Modules are a lightweight, powerful way to bring your infrastructure together under one pane of glass.
+Modules are thought to be lightweight, powerful way to bring your infrastructure together under one pane of glass.
 
-🦡 Brought to you by Jesse C Smillie
+---
+
+# Explaining Variables used in 3rd Party Modules
+
+## 📘 Purpose
+
+This is a demonstration-only module showing the **types of variables** that are passed to modules from the DeviceManager platform after parsing a RADIUS log session.
+
+It is not functional — its only job is to show developers and tech staff what data they can expect to work with when building their own modules.
+
+---
+
+## ✅ What's Inside
+
+Example output includes:
+- `DeviceMACAddress`
+- `DeviceSerialNumber`
+- `UserName`
+- `UserAgent`
+- `LastSeen`
+- and more...
+
+These values are typically parsed from the selected session and handed to modules via internal logic. This script renders them into a readable format for inspection.
+
+---
+
+## 🧪 Use Case
+
+- You're building a module and want to know:
+  > "What variables do I get for free?"
+
+Run this script and you'll see the exact structure.
+
+---
+
+## 🔐 Access Notes
+
+- Lives in `/DeviceManager/Modules/`
+- Disabled by default (`.DISABLED`)
+- Intended for internal use only — not for end users
+
+---
+
+# Deep Dive into DebugVariableDump.php
+
+## 🛠️ Purpose
+
+This module is a standalone debugging utility for Musky DeviceManager developers and advanced users. It prints out key session or request data so that module authors can quickly inspect:
+
+- Parsed RADIUS session variables
+- POST/GET request input
+- Internal state before writing a custom module
+
+---
+
+## 🔍 How It Works
+
+When run from within DeviceManager, it accesses and displays the contents of:
+
+- `$_SESSION['parsed_lines']` — Parsed RADIUS variables from a selected user/device
+- `$_POST` — If used inside a form submission context
+- Other `$_SESSION` values that might be relevant to device or user state
+
+The script is meant to be run in a browser and prints output in a basic HTML table or dump.
+
+---
+
+## 🔐 Access
+
+- Lives in `/DeviceManager/Modules/`
+- Disabled by default using `.DISABLED`
+- Safe to re-enable during module development
+- Should NOT be publicly exposed
+
+---
+
+## 📌 Use Cases
+
+- Building a new module and need to see what's available?
+- Want to confirm a field (like `DeviceMACAddress`) is present before using it?
+- Great — use this.
+
+---
+
+Maintained by Jesse C. Smillie
